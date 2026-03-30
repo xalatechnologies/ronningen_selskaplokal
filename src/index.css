@@ -1,0 +1,121 @@
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", serif;
+  --font-display: "Anton", sans-serif;
+  
+  --color-brand-50: #fdf8f6;
+  --color-brand-100: #f2e8e5;
+  --color-brand-200: #eaddd7;
+  --color-brand-300: #e0cec7;
+  --color-brand-400: #d2bab0;
+  --color-brand-500: #bfa094;
+  --color-brand-600: #a18072;
+  --color-brand-700: #846358;
+  --color-brand-800: #43302b;
+  --color-brand-900: #211816;
+  --color-brand-950: #16110e;
+}
+
+@layer base {
+  :root {
+    --site-nav-pad: 5rem;
+    --section-max-h: calc(100dvh - var(--site-nav-pad));
+  }
+
+  body {
+    @apply bg-brand-50 text-brand-900 font-sans;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif;
+  }
+}
+
+@layer utilities {
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  .animate-marquee {
+    animation: marquee 30s linear infinite;
+  }
+  .animate-marquee-slow {
+    animation: marquee 50s linear infinite;
+  }
+
+  @keyframes spin-slow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  .animate-spin-slow {
+    animation: spin-slow 15s linear infinite;
+  }
+
+  /* Full-viewport hero; on compact laptop matches section cap below nav. */
+  .section-viewport-hero {
+    min-height: 28rem;
+    height: 100svh;
+  }
+
+  /* Compact laptop: each primary section ≤ one viewport below fixed nav (internal scroll). */
+  @media (min-width: 768px) and ((max-width: 1366px) or (max-height: 864px)) {
+    .section-viewport {
+      display: flex;
+      flex-direction: column;
+      max-height: var(--section-max-h);
+      height: var(--section-max-h);
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .section-viewport-hero {
+      height: var(--section-max-h);
+      max-height: var(--section-max-h);
+      min-height: 0;
+    }
+
+    .section-viewport-scroll {
+      flex: 1 1 0%;
+      min-height: 0;
+      overflow-y: auto;
+      overscroll-behavior-y: contain;
+    }
+  }
+}
+
+@layer components {
+  .leaflet-container {
+    font-family: inherit;
+  }
+
+  .contact-venue-pill-marker {
+    background: transparent !important;
+    border: none !important;
+  }
+
+  .contact-venue-pill-inner {
+    background: var(--color-brand-900);
+    color: #fff;
+    border-radius: 9999px;
+    padding: 0.65rem 1.1rem;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    box-shadow: 0 0.35rem 1.2rem rgba(33, 24, 22, 0.4);
+    border: 2px solid #fff;
+    white-space: nowrap;
+  }
+}
+
